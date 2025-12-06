@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Agbedogun Gideon</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Lucide icons -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.264.0/dist/lucide.min.js"></script>
+
+  <style>
+    .section-title h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    .light-background {
+      background-color: #f8fafc;
+    }
+    .status { display: none; }
+    .status.show { display: block; }
+  </style>
+</head>
+<body class="bg-white text-slate-800">
+
+  <main class="min-h-screen">
+    <section id="contact" class="py-12">
+      <div class="container mx-auto px-4 section-title" data-aos="fade-up">
+        <h2 class="text-2xl md:text-3xl">Contact</h2>
+      </div>
+
+      <div class="container mx-auto px-4 mt-8" data-aos="fade-up" data-aos-delay="100">
+        <div class="flex flex-col lg:flex-row gap-8 lg:gap-12">
+          
+          <!-- Left column -->
+          <div class="lg:w-5/12">
+            <div class="space-y-6 bg-white shadow-sm rounded-md p-6">
+              <div class="flex items-start gap-4" data-aos="fade-up" data-aos-delay="200">
+                <i data-lucide="map-pin" class="lucide-icon w-6 h-6 text-sky-600"></i>
+                <div>
+                  <h3 class="text-lg font-semibold">Address</h3>
+                  <p class="text-sm text-slate-600">N0 28. Engineer Chukwurah Street, Asaba</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4" data-aos="fade-up" data-aos-delay="300">
+                <i data-lucide="phone" class="lucide-icon w-6 h-6 text-sky-600"></i>
+                <div>
+                  <h3 class="text-lg font-semibold">Call</h3>
+                  <p class="text-sm text-slate-600">
+                    <a href="tel:+2349157357462" class="text-sky-600 hover:underline">+234 9157357462</a>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4" data-aos="fade-up" data-aos-delay="400">
+                <i data-lucide="mail" class="lucide-icon w-6 h-6 text-sky-600"></i>
+                <div>
+                  <h3 class="text-lg font-semibold">Email</h3>
+                  <p class="text-sm text-slate-600">
+                    <a href="mailto:gideonagbedogun@gmail.com" class="text-sky-600 hover:underline">gideonagbedogun@gmail.com</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column: Contact Form -->
+          <div class="lg:w-7/12">
+            <form id="contact-form" class="space-y-4 bg-white shadow-sm rounded-md p-6"
+                  data-aos="fade-up" data-aos-delay="200" onsubmit="sendMail(event)" novalidate>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="name-field" class="block text-sm font-medium mb-2">Your Name</label>
+                  <input id="name-field" name="name" type="text" required
+                         class="w-full rounded-md border border-sky-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-300" />
+                </div>
+
+                <div>
+                  <label for="email-field" class="block text-sm font-medium mb-2">Your Email</label>
+                  <input id="email-field" name="email" type="email" required
+                         class="w-full rounded-md border border-sky-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-300" />
+                </div>
+              </div>
+
+              <div>
+                <label for="subject-field" class="block text-sm font-medium mb-2">Subject</label>
+                <input id="subject-field" name="subject" type="text" required
+                       class="w-full rounded-md border border-sky-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-300" />
+              </div>
+
+              <div>
+                <label for="message-field" class="block text-sm font-medium mb-2">Message</label>
+                <textarea id="message-field" name="message" rows="8" required
+                          class="w-full rounded-md border border-sky-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-300"></textarea>
+              </div>
+
+              <!-- Status messages -->
+              <div class="text-center space-y-2">
+                <div id="loading" class="status text-sky-600">Sending...</div>
+                <div id="error-message" class="status text-red-600">❌ There was an error sending your message.</div>
+                <div id="sent-message" class="status text-green-600">✅ Your message has been sent. Thank you!</div>
+              </div>
+
+              <div class="text-center">
+                <button type="submit"
+                        class="w-full md:w-1/3 rounded-md bg-sky-600 text-white px-4 py-2 font-semibold hover:bg-sky-700 transition">
+                  Send Message
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="light-background py-6 mt-8">
+    <div class="container mx-auto px-4 text-center text-sm text-slate-600">
+      © <strong class="px-1">Agbedogun Gideon</strong> All Rights Reserved
+    </div>
+  </footer>
+
+  <!-- Lucide & AOS Init -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.lucide) lucide.createIcons();
+      if (window.AOS) AOS.init({ once: true });
+    });
+  </script>
+
+  <!-- EmailJS Integration -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    (function() {
+      emailjs.init({ publicKey: "9jQZsAWGI_e-3DAWu" }); // ✅ Your public key
+    })();
+
+    function sendMail(event) {
+      event.preventDefault();
+
+      const params = {
+        from_name: document.getElementById("name-field").value,
+        from_email: document.getElementById("email-field").value,
+        subject: document.getElementById("subject-field").value,
+        message: document.getElementById("message-field").value,
+      };
+
+      const serviceID = "service_xrvj7vz";
+      const templateID = "template_dxmgogc";
+
+      const loading = document.getElementById("loading");
+      const error = document.getElementById("error-message");
+      const sent = document.getElementById("sent-message");
+
+      loading.classList.add("show");
+      error.classList.remove("show");
+      sent.classList.remove("show");
+
+      // Optional: debug log
+      console.log("Params sent to EmailJS:", params);
+
+      emailjs.send(serviceID, templateID, params)
+        .then(res => {
+          console.log("✅ SUCCESS:", res.status, res.text);
+          loading.classList.remove("show");
+          sent.classList.add("show");
+          event.target.reset();
+        })
+        .catch(err => {
+          console.error("❌ FAILED:", err);
+          loading.classList.remove("show");
+          error.classList.add("show");
+        });
+    }
+  </script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
