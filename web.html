@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Credit Card Form</title>
+    <style>
+        /* CSS for the form and card design */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-container {
+            width: 350px;
+            height: 220px;
+            perspective: 1000px;
+        }
+
+        .credit-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            border-radius: 15px;
+            overflow: hidden;
+            color: white;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .credit-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            box-sizing: border-box;
+            background: linear-gradient(135deg, #a77ffc, #7b59e5);
+            border-radius: 15px;
+        }
+
+        .back {
+            transform: rotateY(180deg);
+        }
+
+        .chip {
+            width: 50px;
+            height: 40px;
+            background-color: #d1b585;
+            border-radius: 6px;
+        }
+
+        .card-details {
+            margin-top: 20px;
+        }
+
+        .card-details p {
+            margin: 0;
+            font-size: 14px;
+            word-spacing: 5px;
+            letter-spacing: 2px;
+        }
+
+        .card-details .name {
+            font-size: 16px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .expiry-cvv {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: auto;
+        }
+
+        .expiry-cvv .expiry-date {
+            font-size: 14px;
+        }
+
+        .cvv-section {
+            text-align: right;
+            font-size: 14px;
+        }
+
+        .magnetic-strip {
+            width: 100%;
+            height: 40px;
+            background-color: #333;
+            position: absolute;
+            top: 20px;
+            left: 0;
+        }
+
+        .signature {
+            width: 80%;
+            height: 40px;
+            background-color: #eee;
+            color: #333;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 18px;
+            margin-top: 80px;
+            align-self: flex-end;
+        }
+
+        .signature p {
+            margin: 0;
+        }
+
+        .form-container {
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #7b59e5;
+            box-shadow: 0 0 5px rgba(123, 89, 229, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card-container">
+            <div class="credit-card" id="creditCard">
+                <div class="front">
+                    <div class="chip"></div>
+                    <div class="card-details">
+                        <p class="name" id="cardName">John Doe</p>
+                        <p class="card-number" id="cardNumber">•••• •••• •••• ••••</p>
+                    </div>
+                    <div class="expiry-cvv">
+                        <p class="expiry-date" id="cardExpiry">12/24</p>
+                        <div class="cvv-section">
+                            <span class="cvv-label">CVV</span>
+                            <span class="cvv-number" id="cardCvvFront">•••</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="back">
+                    <div class="magnetic-strip"></div>
+                    <div class="signature">
+                        <p id="cardCvvBack">•••</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-container">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" placeholder="e.g. John Doe">
+            </div>
+            <div class="form-group">
+                <label for="card-number">Card Number</label>
+                <input type="text" id="card-number" placeholder="e.g. 1234567890">
+            </div>
+            <div class="form-group">
+                <label for="cvv">CVV</label>
+                <input type="text" id="cvv" placeholder="e.g. 312" maxlength="3">
+            </div>
+            <div class="form-group">
+                <label for="expiry">Expiry</label>
+                <input type="text" id="expiry" placeholder="MM/YY">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript for form interactivity
+        document.addEventListener('DOMContentLoaded', () => {
+            const cardName = document.getElementById('cardName');
+            const cardNumber = document.getElementById('cardNumber');
+            const cardExpiry = document.getElementById('cardExpiry');
+            const cardCvvFront = document.getElementById('cardCvvFront');
+            const cardCvvBack = document.getElementById('cardCvvBack');
+            const creditCard = document.getElementById('creditCard');
+
+            const nameInput = document.getElementById('name');
+            const numberInput = document.getElementById('card-number');
+            const expiryInput = document.getElementById('expiry');
+            const cvvInput = document.getElementById('cvv');
+
+            nameInput.addEventListener('input', (e) => {
+                cardName.textContent = e.target.value.toUpperCase() || 'John Doe';
+            });
+
+            numberInput.addEventListener('input', (e) => {
+                const value = e.target.value.replace(/\s/g, '');
+                const formattedValue = value.replace(/(\d{4})/g, '$1 ').trim();
+                cardNumber.textContent = formattedValue || '•••• •••• •••• ••••';
+            });
+
+            expiryInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\//g, '');
+                if (value.length > 2) {
+                    value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                }
+                e.target.value = value;
+                cardExpiry.textContent = value || 'MM/YY';
+            });
+
+            cvvInput.addEventListener('focus', () => {
+                creditCard.classList.add('flipped');
+            });
+
+            cvvInput.addEventListener('blur', () => {
+                creditCard.classList.remove('flipped');
+            });
+            
+            cvvInput.addEventListener('input', (e) => {
+                cardCvvFront.textContent = e.target.value || '•••';
+                cardCvvBack.textContent = e.target.value || '•••';
+            });
+        });
+    </script>
+</body>
+</html>
